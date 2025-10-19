@@ -1,37 +1,64 @@
+import { HapticTab } from '@/components/haptic-tab'
+import { Feather } from '@expo/vector-icons'
 import { Tabs } from 'expo-router'
 import React from 'react'
 
-import { HapticTab } from '@/components/haptic-tab'
-import { IconSymbol } from '@/components/ui/icon-symbol'
-import { Colors } from '@/constants/theme'
-import { useColorScheme } from '@/hooks/use-color-scheme'
-
 export default function TabLayout() {
-  const colorScheme = useColorScheme()
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab
+        tabBarActiveTintColor: 'tomato',
+        tabBarInactiveTintColor: 'grey',
+        tabBarButton: HapticTab,
+        tabBarStyle: {
+          backgroundColor: 'lightblue'
+        },
+        headerStyle: {
+          backgroundColor: 'lightblue'
+        },
+        headerTitleStyle: {
+          fontWeight: 'bold',
+          fontSize: 25,
+          color: 'grey'
+        }
       }}
     >
       <Tabs.Screen
-        name="index"
+        name="CurrentWeather"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => (
-            <IconSymbol size={28} name="house.fill" color={color} />
+          title: 'Current',
+          tabBarIcon: ({ focused }) => (
+            <Feather
+              name={'droplet'}
+              size={25}
+              color={focused ? 'tomato' : 'grey'}
+            />
           )
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="UpcomingWeather"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => (
-            <IconSymbol size={28} name="paperplane.fill" color={color} />
+          title: 'Upcoming',
+          tabBarIcon: ({ focused }) => (
+            <Feather
+              name={'clock'}
+              size={25}
+              color={focused ? 'tomato' : 'grey'}
+            />
+          )
+        }}
+      />
+      <Tabs.Screen
+        name="City"
+        options={{
+          title: 'City',
+          tabBarIcon: ({ focused }) => (
+            <Feather
+              name={'home'}
+              size={25}
+              color={focused ? 'tomato' : 'grey'}
+            />
           )
         }}
       />

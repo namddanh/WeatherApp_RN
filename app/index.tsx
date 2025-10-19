@@ -1,25 +1,11 @@
+import { Redirect } from 'expo-router'
 import React from 'react'
-import { StyleSheet, View } from 'react-native'
-import CurrentWeather from './CurrentWeather'
 
-const App = () => {
-  return (
-    <View style={styles.container}>
-      <CurrentWeather />
-      {/* <UpcomingWeather /> */}
-      {/* <City /> */}
-    </View>
-  )
+const Index = () => {
+  return <Redirect href="/(tabs)/CurrentWeather" />
 }
 
-const styles = StyleSheet.create({
-  container: {
-    backgroundColor: 'white',
-    flex: 1
-  }
-})
-
-export default App
+export default Index
 
 // import { Image } from 'expo-image'
 // import { Platform, StyleSheet } from 'react-native'

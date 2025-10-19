@@ -1,3 +1,4 @@
+import { WeatherType } from '@/utilities/weatherType'
 import { Feather } from '@expo/vector-icons'
 import { StyleSheet, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -32,7 +33,7 @@ const CurrentWeather: React.FC = () => {
       </View>
       <RowText
         messageOne={'Its sunny'}
-        messageTwo={'Its perfect t-shirt weather'}
+        messageTwo={WeatherType['ThunderStorm'].message}
         containerStyles={bodyWrapper}
         messageOneStyles={description}
         messageTwoStyles={message}
