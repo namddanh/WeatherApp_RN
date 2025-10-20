@@ -41,3 +41,9 @@ app-example
 # generated native folders
 /ios
 /android
+
+# testing purposes, just to refresh on memory on useState and useEffect
+/demonstration
+
+# api keys and urls
+.env

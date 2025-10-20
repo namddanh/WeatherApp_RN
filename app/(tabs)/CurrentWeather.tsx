@@ -3,12 +3,13 @@ import { Feather } from '@expo/vector-icons'
 import { StyleSheet, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import RowText from '../../components/RowText'
+import { useWeather } from '../context/WeatherContext'
 
 const CurrentWeather: React.FC = () => {
   const {
     wrapper,
     container,
-    temp,
+    tempStyles,
     feels,
     highLowWrapper,
     highLow,
@@ -17,23 +18,59 @@ const CurrentWeather: React.FC = () => {
     message
   } = styles
 
+  const { weatherData } = useWeather() // Using context
+  const currentData = weatherData?.list?.[0]
+  const condition = currentData?.weather?.[0]?.main || 'Clear'
+  console.log('Condition: ', condition)
+  console.log('CurrentData: ', currentData)
+
+  if (!currentData) {
+    return (
+      <SafeAreaView style={[styles.wrapper, { backgroundColor: '#999' }]}>
+        <Text style={{ color: 'white', textAlign: 'center', marginTop: 50 }}>
+          Loading weather data...
+        </Text>
+      </SafeAreaView>
+    )
+  }
+
+  const {
+    main: { temp, feels_like, temp_max, temp_min },
+    weather
+  } = currentData
+
+  const weatherCondition = (weather?.[0]?.main ||
+    'Clear') as keyof typeof WeatherType
+  console.log('weatherCondition', weatherCondition)
+
   return (
-    <SafeAreaView style={wrapper}>
+    <SafeAreaView
+      style={[
+        wrapper,
+        { backgroundColor: WeatherType[weatherCondition].backgroundColor }
+      ]}
+    >
       <View style={container}>
-        <Feather name="sun" size={100} color="black"></Feather>
-        <Text style={temp}>6</Text>
-        <Text style={feels}>Feels like 5</Text>
+        <Feather
+          name={
+            WeatherType[weatherCondition].icon as keyof typeof Feather.glyphMap
+          }
+          size={100}
+          color="black"
+        ></Feather>
+        <Text style={tempStyles}>{temp}</Text>
+        <Text style={feels}>{`Feels like ${feels_like}`}</Text>
         <RowText
-          messageOne={'High: 8'}
-          messageTwo={'Low: 6'}
+          messageOne={`High: ${temp_max} `}
+          messageTwo={`Low: ${temp_min}`}
           containerStyles={highLowWrapper}
           messageOneStyles={highLow}
           messageTwoStyles={highLow}
         />
       </View>
       <RowText
-        messageOne={'Its sunny'}
-        messageTwo={WeatherType['ThunderStorm'].message}
+        messageOne={weather[0].description}
+        messageTwo={WeatherType[weatherCondition].message}
         containerStyles={bodyWrapper}
         messageOneStyles={description}
         messageTwoStyles={message}
@@ -52,7 +89,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center'
   },
-  temp: {
+  tempStyles: {
     color: 'black',
     fontSize: 48
   },
